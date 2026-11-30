@@ -46,16 +46,17 @@ if (hero) {
   const dust = new Image(); dust.src = hero.dataset.dust;
   let W, H, ready = false, auto = 0, cleaned = 0;
   const paintDust = () => {
-    if (!img.complete || !img.naturalWidth || !dust.complete || !dust.naturalWidth) return;
+    if (!img.complete || !img.naturalWidth) return; const dOK = dust.complete && dust.naturalWidth;
     const r = devicePixelRatio > 1.5 ? 1.5 : 1; W = cv.width = Math.round(hero.clientWidth * r); H = cv.height = Math.round(hero.clientHeight * r);
     ctx.globalCompositeOperation = 'source-over';
     // verschleiertes Foto: weich, hell, entsättigt
     const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
     ctx.filter = 'blur(' + Math.round(10 * r) + 'px) saturate(.35) brightness(1.08) contrast(.82)';
     ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih); ctx.filter = 'none';
-    ctx.globalAlpha = .92; ctx.globalCompositeOperation = 'multiply';
-    const ds = Math.max(W / dust.naturalWidth, H / dust.naturalHeight); ctx.drawImage(dust, (W - dust.naturalWidth * ds) / 2, (H - dust.naturalHeight * ds) / 2, dust.naturalWidth * ds, dust.naturalHeight * ds);
-    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .22; ctx.fillStyle = '#e6ebee'; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = .42; ctx.globalCompositeOperation = 'multiply';
+    if (dOK) { const ds = Math.max(W / dust.naturalWidth, H / dust.naturalHeight); ctx.drawImage(dust, (W - dust.naturalWidth * ds) / 2, (H - dust.naturalHeight * ds) / 2, dust.naturalWidth * ds, dust.naturalHeight * ds); }
+    else { for (let i = 0; i < 2600; i++) { ctx.fillStyle = `rgba(140,128,110,${Math.random() * .22})`; ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, Math.random() * 2.2 * r, 0, 7); ctx.fill(); } }
+    ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .38; ctx.fillStyle = '#e6ebee'; ctx.fillRect(0, 0, W, H);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
     ready = true;
   };
@@ -85,7 +86,8 @@ if (hero) {
     requestAnimationFrame(f);
   };
   const start = () => { paintDust(); if (ready) setTimeout(autoStroke, RM ? 0 : 450); };
-  const whenReady = () => (img.complete && dust.complete) ? start() : null;
+  let started = false; const whenReady = () => { if (!started && img.complete && (dust.complete || dust._err)) { started = true; start(); } };
+  dust.addEventListener('error', () => { dust._err = 1; whenReady(); });
   img.addEventListener('load', whenReady); dust.addEventListener('load', whenReady); whenReady();
   const pos = e => { const b = hero.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   cv.addEventListener('pointermove', e => { if (!auto) return; if (e.pointerType === 'mouse' || e.buttons) { const p = pos(e); wipeTo(p.x, p.y); } });
