@@ -4,7 +4,7 @@ Storyboard konzepte/v5/SP5-3.png (bestätigt 30.11.2026). Bilder: neu/assets/img
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'neu')
-V = '5'  # Cache-Version
+V = '6'  # Cache-Version
 VV = json.load(open(os.path.join(OUT, 'assets/vid/versions.json'))) if os.path.exists(os.path.join(OUT, 'assets/vid/versions.json')) else {}
 STAND = '30.11.2026'
 GOOGLE = 'https://maps.google.com/?cid=6250888675735287782'
