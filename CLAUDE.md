@@ -34,6 +34,7 @@ sjinn.ai (Chrome eingeloggt) ✅ · GitHub Engelstraenen (gh) – vor Push prüf
 –
 
 ## 9. Entschieden
+- 30.11.2026 (Eugen): NEUBAU V5. Storyboard 3 „Klare Sicht“ bestätigt (konzepte/v5/SP5-3.png = verbindlich): jedes Kapitel hinter Glas, ein Abzieher-Zug legt die nächste Szene frei, Besucher wischt selbst. Farbwelt Eisgrau #e6ebee + CI-Stahlblau #5b93b8, Graphit #2a3138. Echte Team-Fotos (Tayyar, Cennet, Ismail, Ilker) von der alten Seite einbauen. Footer: Google 4,6/11, ProvenExpert 4,60/11, Instagram @servicepoint.ratingen.
 - 23.11.2026: Projektname GLANZWERK (Arbeitstitel), 3 Konzepte als Storyboards.
 - 23.11.2026 (Eugen): Look + Storytelling = 3 Nachtschicht (Graphit + Mint, leeres Büro nachts → morgens wie neu). Dazu Klarsicht (Glas/Fassade, Industriekletterer) und Die Bahn (Hochdruck, tausende m² Außenfläche) als Leistungen einbauen. Zwei Mix-Storyboards: MIX-A „Eine Nacht, ein Gebäude“, MIX-B „Die Einsatzzentrale“.
 - 23.11.2026 (Eugen): MIX-A gewählt = verbindliches Storyboard (konzepte/mix-a-eine-nacht.jpg).
@@ -42,4 +43,5 @@ sjinn.ai (Chrome eingeloggt) ✅ · GitHub Engelstraenen (gh) – vor Push prüf
 - 26.11.2026 (Eugen): Demo-Versprechen (Nachtreinigung, Seilzugang, Begehung 48 h, Morgenbericht, Schlüsseltresor, Karriere-Benefits) bleiben drin, bis Tayyar sie prüft. Footer-Hinweis „Entwurf, mit dem Kunden abstimmen“ bleibt.
 
 ## 10. Ablage
+V5: konzepte/v5 (Storyboards, Prompts), tools/sp6_jobs.json + tools/sjinn_sp6.js (Bilder), neu/ (Seite V5)
 konzepte/ Storyboards + prompts.md · tools/sjinn_queue.js · site/ (folgt)
