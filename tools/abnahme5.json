@@ -1,0 +1,106 @@
+{
+ "stand": "30.11.2026",
+ "status": "Live auf GitHub Pages. Film 1 (Glas) in 4K, Film 2–4 noch 720p – werden gerade lokal auf 4K hochgerechnet und automatisch ersetzt. Alle Bilder 0 Credits. Handy 4 Größen geprüft, keine Bild-Dubletten.",
+ "links": [
+  [
+   "Seite öffnen",
+   "https://engelstraenen.github.io/service-point-site/"
+  ],
+  [
+   "Glas & Fassade",
+   "https://engelstraenen.github.io/service-point-site/glas.html"
+  ],
+  [
+   "Hausmeister",
+   "https://engelstraenen.github.io/service-point-site/hausmeister.html"
+  ],
+  [
+   "GitHub",
+   "https://github.com/Engelstraenen/service-point-site"
+  ]
+ ],
+ "iframe": "<iframe src=\"https://engelstraenen.github.io/service-point-site/\" style=\"width:100%;height:100vh;border:0\" loading=\"lazy\" title=\"Service Point Ratingen\"></iframe>",
+ "panels": [
+  {
+   "name": "Verstaubte Scheibe, Abzieher legt das Büro frei",
+   "at": [
+    ".pane",
+    0.0
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 1: Staub liegt als Schicht über dem echten Bürofoto, ein Startzug wischt diagonal frei, Besucher wischen mit Maus/Finger weiter. Titel „Sauber sieht man.“"
+  },
+  {
+   "name": "Industriekletterer am Seil",
+   "at": [
+    "#glas",
+    0.45
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 2, als 15-s-Film (4K), spult beim Scrollen. Jede Scheibe wird mit einem diagonalen Abzieher-Zug freigelegt."
+  },
+  {
+   "name": "Büro abends",
+   "at": [
+    "#buero",
+    0.45
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 3, Film spult (noch 720p, 4K läuft)."
+  },
+  {
+   "name": "Praxis Vorher/Nachher mit Abzieher-Griff",
+   "at": [
+    "#praxis",
+    0.5
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 4: deckungsgleiches Bildpaar (0 px Versatz), Griff zum Ziehen."
+  },
+  {
+   "name": "Treppenhaus durch die Glastür",
+   "at": [
+    "#treppe",
+    0.45
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 5, Kamera fährt durch die Tür (Film, 4K läuft)."
+  },
+  {
+   "name": "Winter | Sommer im selben Innenhof",
+   "at": [
+    "#aussen",
+    0.6
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 6: Winterdienst-Film, beim Scrollen wischt sich der Sommer drüber."
+  },
+  {
+   "name": "Hausmeister + Sicherheitsdienst",
+   "at": [
+    "#haus",
+    0.5
+   ],
+   "st": "ok",
+   "txt": "Wie Panel 7, dazu Umschalter Gewerblich/Privat mit eigenen Tätigkeiten."
+  },
+  {
+   "name": "Team im Glas + Karriere",
+   "at": [
+    "#team",
+    0.55
+   ],
+   "st": "warn",
+   "txt": "Statt erfundener Leute die 4 echten Team-Fotos von der alten Seite (dein Wunsch). Kinetik „Feste Teams. Faire Bezahlung. Bewerbung in 60 Sekunden.“ + Bewerbung in 4 Fragen."
+  },
+  {
+   "name": "Handy: Angebot anfragen",
+   "at": [
+    "#angebot",
+    0.15
+   ],
+   "st": "ok",
+   "txt": "Rechner (Fläche, Intervall, Betriebsferien → Stunden) + Anfrage. Danach Bewertungen (Google 4,6 · ProvenExpert 4,60) und Footer mit Instagram."
+  }
+ ]
+}
