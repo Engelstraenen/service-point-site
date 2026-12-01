@@ -4,7 +4,7 @@ Storyboard konzepte/v5/SP5-3.png (bestätigt 30.11.2026). Bilder: neu/assets/img
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'neu')
-V = '6'  # Cache-Version
+V = '8'  # Cache-Version
 VV = json.load(open(os.path.join(OUT, 'assets/vid/versions.json'))) if os.path.exists(os.path.join(OUT, 'assets/vid/versions.json')) else {}
 STAND = '30.11.2026'
 GOOGLE = 'https://maps.google.com/?cid=6250888675735287782'
@@ -37,6 +37,11 @@ SERV = [  # slug, Titel, Kurztext, Kapitel-Anker
  ('sonderreinigung', 'Sonderreinigung', 'Teppich, Parkett, Wasserschaden.', 'leistungen'),
 ]
 
+GORD = ['buero', 'praxis', 'glas', 'sicherheit', 'hausmeister', 'fullservice', 'sonderreinigung', 'treppenhaus', 'winterdienst', 'garten']
+PORD = ['treppenhaus', 'hausmeister', 'winterdienst', 'garten', 'glas', 'fullservice', 'sonderreinigung', 'buero', 'praxis', 'sicherheit']
+def oattr(slug):
+    return f' data-og="{GORD.index(slug) + 1}" data-op="{PORD.index(slug) + 1}"'
+
 def head(title, desc, preload=''):
     return f'''<!doctype html>
 <html lang="de">
@@ -56,23 +61,23 @@ def nav(home=True):
     p = '' if home else 'index.html'
     links = [('#glas', 'Leistungen'), ('#team', 'Team'), ('#karriere', 'Karriere'), ('#angebot', 'Angebot'), ('#bewertungen', 'Bewertungen'), ('#kontakt', 'Kontakt')]
     lis = ''.join(f'<li><a href="{p}{h}">{t}</a></li>' for h, t in links)
-    mlinks = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in links) + ''.join(f'<a href="{s}.html" style="font-size:20px;font-weight:550">{t}</a>' for s, t, _, _ in SERV)
+    mlinks = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in links) + ''.join(f'<a href="{s}.html"{oattr(s)} style="font-size:20px;font-weight:550">{t}</a>' for s, t, _, _ in SERV)
     seg = '<div class="seg" role="group" aria-label="Kundenart"><button data-mode="gewerblich" aria-pressed="true">Gewerblich</button><button data-mode="privat" aria-pressed="false">Privat</button></div>'
     return f'''<header class="nav"><div class="wrap">
 <a class="logo" href="{p or '#top'}" aria-label="Service Point Startseite"><img src="assets/img/logo-sp.svg" alt="Service Point Dienstleistungen GmbH" width="210" height="60"></a>
 <ul>{lis}</ul>{seg}<a class="btn btn-or" href="{p}#angebot">Angebot anfragen</a>
 <button class="burger" data-menu aria-label="Menü öffnen"><i></i><i></i><i></i></button>
 </div></header>
-<nav class="menu" aria-label="Menü"><button class="x" data-menu aria-label="Menü schließen">×</button>{seg}{mlinks}<a class="btn btn-or" href="tel:{TEL}" style="margin-top:14px;justify-content:center;font-size:18px">02102 1485962 anrufen</a></nav>
+<nav class="menu" aria-label="Menü"><button class="x" data-menu aria-label="Menü schließen">×</button>{seg}{mlinks}<a class="btn btn-or" href="tel:{TEL}" style="margin-top:14px;justify-content:center;font-size:18px;order:99">02102 1485962 anrufen</a></nav>
 '''
 
 def footer():
-    serv = ''.join(f'<li><a href="{s}.html">{t}</a></li>' for s, t, _, _ in SERV)
+    serv = ''.join(f'<li{oattr(s)}><a href="{s}.html">{t}</a></li>' for s, t, _, _ in SERV)
     return f'''<footer class="foot" id="kontakt"><div class="wrap">
 <div class="foot-grid">
  <div><span class="flogo"><img src="assets/img/logo-sp.svg" alt="Service Point Dienstleistungen GmbH" loading="lazy"></span>
   <p style="margin-top:16px">Service Point Dienstleistungen GmbH<br>Preußenstr. 27, 40883 Ratingen<br><a href="tel:{TEL}">02102 1485962</a> · <a href="tel:+491626083624">0162 6083624</a><br><a href="mailto:info@service-point-ratingen.de">info@service-point-ratingen.de</a></p></div>
- <div><h4>Leistungen</h4><ul>{serv}</ul></div>
+ <div><h4>Leistungen</h4><ul class="f-serv">{serv}</ul></div>
  <div><h4>Bewertungen</h4>
   <a class="f-rv" href="{GOOGLE}" target="_blank" rel="noopener"><b>4,6</b>{stars(4.6)}<span>Google<br><small>11 Rezensionen · Stand {STAND}</small></span></a>
   <a class="f-rv" href="{PE}" target="_blank" rel="noopener"><b>4,60</b>{stars(4.6)}<span>ProvenExpert<br><small>11 Bewertungen · Stand {STAND}</small></span></a>
@@ -126,10 +131,12 @@ def index():
 <canvas aria-hidden="true"></canvas>
 <svg class="squeegee" viewBox="0 0 200 60" aria-hidden="true"><rect x="4" y="34" width="192" height="12" rx="3" fill="#1f252b"/><rect x="2" y="24" width="196" height="14" rx="4" fill="#5b93b8"/><rect x="88" y="0" width="24" height="28" rx="6" fill="#2f6489"/></svg>
 <span class="hint">Selbst wischen ↔</span>
-<div class="copy"><div class="wrap"><p class="k">Gebäudereinigung · Hausmeisterservice · Ratingen</p>
+<div class="copy"><div class="wrap"><p class="k" data-only="gewerblich">Gebäudereinigung für Firmen · Ratingen</p><p class="k" data-only="privat" hidden>Für Hausverwaltungen und Eigentümer · Ratingen</p>
 <h1>Sauber sieht man.</h1>
-<p class="lead">Büros, Praxen, Treppenhäuser, Glas und alles rund ums Gebäude. Gewerblich und privat, seit 2018 aus Ratingen.</p>
-<div class="row"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="#leistungen">Alle 10 Leistungen</a></div></div></div>
+<p class="lead" data-only="gewerblich">Büros, Praxen, Glasfassaden und Firmengebäude. Gereinigt, wenn alle weg sind, seit 2018 aus Ratingen.</p>
+<p class="lead" data-only="privat" hidden>Treppenhäuser, Wohnanlagen und Außenanlagen. Feste Tage, festes Team, seit 2018 aus Ratingen.</p>
+<div class="row"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="#leistungen">Alle 10 Leistungen</a></div>
+<div class="row hero-seg"><div class="seg" role="group" aria-label="Kundenart"><button data-mode="gewerblich" aria-pressed="true">Gewerblich</button><button data-mode="privat" aria-pressed="false">Privat</button></div></div></div></div>
 </div></section>
 '''
     # 1 GLAS – Film
@@ -193,10 +200,10 @@ def index():
 '''
     o += '</main>\n'
     # LEISTUNGEN
-    tiles = ''.join(f'<a class="tile" href="{s}.html"><span class="n">{i+1:02d}</span><span class="go">→</span><h3>{t}</h3><p>{d}</p></a>' for i, (s, t, d, _) in enumerate(SERV))
+    tiles = ''.join(f'<a class="tile" href="{s}.html"{oattr(s)}><span class="n">{i+1:02d}</span><span class="go">→</span><h3>{t}</h3><p>{d}</p></a>' for i, (s, t, d, _) in enumerate(SERV))
     o += f'''<section class="sec" id="leistungen"><div class="wrap">
 <p class="k rv">Alles aus einer Hand</p><h2 class="h2 rv">Zehn Leistungen. <span class="blue">Eine Scheibe nach der anderen.</span></h2>
-<p class="lead rv" style="margin-top:14px">Fahren Sie mit der Maus über die Scheiben. Jede Leistung hat eine eigene Seite mit Ablauf, Zahlen und Antworten.</p>
+<p class="lead rv" style="margin-top:14px"><span data-only="gewerblich">Für Firmen vorne: Büro, Praxis, Glas und Sicherheit.</span><span data-only="privat" hidden>Für Wohnanlagen vorne: Treppenhaus, Hausmeister, Winterdienst und Garten.</span> Fahren Sie mit der Maus über die Scheiben. Jede Leistung hat eine eigene Seite mit Ablauf, Zahlen und Antworten.</p>
 <div class="grid10">{tiles}</div>
 <div class="row rv" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="https://service-point-ratingen.de/" target="_blank" rel="noopener" style="display:none">alt</a></div>
 <div class="sp-counts rv" style="display:flex;gap:40px;flex-wrap:wrap;margin-top:50px">
@@ -215,21 +222,21 @@ def index():
 </div></div></section>
 '''
     # ANGEBOT
-    arts = [('buero', 'Büro'), ('praxis', 'Praxis'), ('treppe', 'Treppenhaus'), ('glas', 'Glas')]
-    ch = ''.join(f'<label><input type="radio" name="art" value="{v}" data-l="{l}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(arts))
+    arts = [('buero', 'Büro', 'g'), ('praxis', 'Praxis', 'g'), ('treppe', 'Treppenhaus', ''), ('glas', 'Glas', '')]
+    ch = ''.join(f'<label{" data-only=\"gewerblich\"" if w else ""}><input type="radio" name="art" value="{v}" data-l="{l}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l, w) in enumerate(arts))
     o += f'''<section class="sec" id="angebot"><div class="wrap">
 <p class="k rv">Angebot in 60 Sekunden</p><h2 class="h2 rv">Fläche rein. <span class="blue">Stunden raus.</span></h2>
-<p class="lead rv" style="margin-top:14px">Kein Telefon-Pingpong: Sie sehen sofort, mit wie vielen Stunden wir rechnen. Danach kommen wir zur Begehung, meist innerhalb von 48 Stunden.</p>
+<p class="lead rv" style="margin-top:14px"><span data-only="gewerblich">Kein Telefon-Pingpong: Sie sehen sofort, mit wie vielen Stunden wir rechnen. Danach kommen wir zur Begehung, meist innerhalb von 48 Stunden.</span><span data-only="privat" hidden>Für Hausverwaltungen und Eigentümer: Sie sehen sofort die Stunden pro Monat. Treppenhausreinigung ist als Betriebskosten auf die Mieter umlagefähig.</span></p>
 <div class="calc"><form class="card" id="calc" onsubmit="return false">
 <span class="fl-lab">Was soll gereinigt werden?</span><div class="chips">{ch}</div>
 <label class="fl-lab" for="m2">Fläche: <span class="val" id="m2v">400</span> m²</label><input type="range" id="m2" name="m2" min="50" max="5000" step="50" value="400">
 <label class="fl-lab" for="x">Wie oft pro Woche: <span class="val" id="xv">5</span>×</label><input type="range" id="x" name="x" min="1" max="6" step="1" value="5">
-<label class="fl-lab" for="fe">Betriebsferien / Pausen: <span class="val" id="fev">3</span> Wochen im Jahr</label><input type="range" id="fe" name="fe" min="0" max="8" step="1" value="3">
+<label class="fl-lab" for="fe" data-only="gewerblich">Betriebsferien / Pausen: <span class="val" id="fev">3</span> Wochen im Jahr</label><input type="range" id="fe" name="fe" min="0" max="8" step="1" value="3" data-only="gewerblich">
 <input type="hidden" id="sum">
 </form>
 <div class="card out"><p class="k">Ihr Richtwert</p><div><span class="big" id="h">0</span><p class="unit" id="einheit">Reinigungsstunden pro Monat</p></div>
-<div class="rows"><div><span>Grundlage</span><b id="rw"></b></div><div><span>Einsätze</span><b id="n"></b></div></div>
-<div class="form"><input id="nm" placeholder="Name" autocomplete="name"><input id="tel" type="tel" placeholder="Telefon" autocomplete="tel"><textarea id="msg" placeholder="Adresse des Objekts, Wunschtermin für die Begehung"></textarea>
+<div class="rows"><div><span>Grundlage</span><b id="rw"></b></div><div><span>Einsätze</span><b id="n"></b></div><div data-only="gewerblich"><span>Nachweis</span><b>digitales Protokoll je Einsatz</b></div><div data-only="privat" hidden><span>Abrechnung</span><b>umlagefähig, § 2 Nr. 9 BetrKV</b></div></div>
+<div class="form"><input id="nm" placeholder="Name" autocomplete="name"><input id="tel" type="tel" placeholder="Telefon" autocomplete="tel"><textarea id="msg" placeholder="Adresse des Objekts, Wunschtermin für die Begehung" data-ph-g="Adresse des Objekts, Wunschtermin für die Begehung" data-ph-p="Adresse der Wohnanlage, Anzahl Wohneinheiten, Wunschtermin"></textarea>
 <button class="btn btn-or" id="send" style="justify-content:center">Begehung anfragen</button><p class="note">Öffnet Ihr E-Mail-Programm mit allen Angaben. Richtwert, kein verbindliches Angebot. Oder direkt: <a href="tel:{TEL}">02102 1485962</a></p></div></div>
 </div></div></section>
 '''
