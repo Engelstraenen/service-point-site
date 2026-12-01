@@ -4,7 +4,7 @@ Storyboard konzepte/v5/SP5-3.png (bestätigt 30.11.2026). Bilder: neu/assets/img
 import os, html, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'neu')
-V = '8'  # Cache-Version
+V = '10'  # Cache-Version
 VV = json.load(open(os.path.join(OUT, 'assets/vid/versions.json'))) if os.path.exists(os.path.join(OUT, 'assets/vid/versions.json')) else {}
 STAND = '30.11.2026'
 GOOGLE = 'https://maps.google.com/?cid=6250888675735287782'
@@ -37,10 +37,7 @@ SERV = [  # slug, Titel, Kurztext, Kapitel-Anker
  ('sonderreinigung', 'Sonderreinigung', 'Teppich, Parkett, Wasserschaden.', 'leistungen'),
 ]
 
-GORD = ['buero', 'praxis', 'glas', 'sicherheit', 'hausmeister', 'fullservice', 'sonderreinigung', 'treppenhaus', 'winterdienst', 'garten']
-PORD = ['treppenhaus', 'hausmeister', 'winterdienst', 'garten', 'glas', 'fullservice', 'sonderreinigung', 'buero', 'praxis', 'sicherheit']
-def oattr(slug):
-    return f' data-og="{GORD.index(slug) + 1}" data-op="{PORD.index(slug) + 1}"'
+BOTH = 'Für Gewerbe und Privat'
 
 def head(title, desc, preload=''):
     return f'''<!doctype html>
@@ -61,23 +58,22 @@ def nav(home=True):
     p = '' if home else 'index.html'
     links = [('#glas', 'Leistungen'), ('#team', 'Team'), ('#karriere', 'Karriere'), ('#angebot', 'Angebot'), ('#bewertungen', 'Bewertungen'), ('#kontakt', 'Kontakt')]
     lis = ''.join(f'<li><a href="{p}{h}">{t}</a></li>' for h, t in links)
-    mlinks = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in links) + ''.join(f'<a href="{s}.html"{oattr(s)} style="font-size:20px;font-weight:550">{t}</a>' for s, t, _, _ in SERV)
-    seg = '<div class="seg" role="group" aria-label="Kundenart"><button data-mode="gewerblich" aria-pressed="true">Gewerblich</button><button data-mode="privat" aria-pressed="false">Privat</button></div>'
+    mlinks = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in links) + ''.join(f'<a href="{s}.html" style="font-size:20px;font-weight:550">{t}</a>' for s, t, _, _ in SERV)
     return f'''<header class="nav"><div class="wrap">
 <a class="logo" href="{p or '#top'}" aria-label="Service Point Startseite"><img src="assets/img/logo-sp.svg" alt="Service Point Dienstleistungen GmbH" width="210" height="60"></a>
-<ul>{lis}</ul>{seg}<a class="btn btn-or" href="{p}#angebot">Angebot anfragen</a>
+<ul>{lis}</ul><a class="btn btn-or" href="{p}#angebot">Angebot anfragen</a>
 <button class="burger" data-menu aria-label="Menü öffnen"><i></i><i></i><i></i></button>
 </div></header>
-<nav class="menu" aria-label="Menü"><button class="x" data-menu aria-label="Menü schließen">×</button>{seg}{mlinks}<a class="btn btn-or" href="tel:{TEL}" style="margin-top:14px;justify-content:center;font-size:18px;order:99">02102 1485962 anrufen</a></nav>
+<nav class="menu" aria-label="Menü"><button class="x" data-menu aria-label="Menü schließen">×</button>{mlinks}<a class="btn btn-or" href="tel:{TEL}" style="margin-top:14px;justify-content:center;font-size:18px">02102 1485962 anrufen</a></nav>
 '''
 
 def footer():
-    serv = ''.join(f'<li{oattr(s)}><a href="{s}.html">{t}</a></li>' for s, t, _, _ in SERV)
+    serv = ''.join(f'<li><a href="{s}.html">{t}</a></li>' for s, t, _, _ in SERV)
     return f'''<footer class="foot" id="kontakt"><div class="wrap">
 <div class="foot-grid">
  <div><span class="flogo"><img src="assets/img/logo-sp.svg" alt="Service Point Dienstleistungen GmbH" loading="lazy"></span>
   <p style="margin-top:16px">Service Point Dienstleistungen GmbH<br>Preußenstr. 27, 40883 Ratingen<br><a href="tel:{TEL}">02102 1485962</a> · <a href="tel:+491626083624">0162 6083624</a><br><a href="mailto:info@service-point-ratingen.de">info@service-point-ratingen.de</a></p></div>
- <div><h4>Leistungen</h4><ul class="f-serv">{serv}</ul></div>
+ <div><h4>Leistungen</h4><ul>{serv}</ul></div>
  <div><h4>Bewertungen</h4>
   <a class="f-rv" href="{GOOGLE}" target="_blank" rel="noopener"><b>4,6</b>{stars(4.6)}<span>Google<br><small>11 Rezensionen · Stand {STAND}</small></span></a>
   <a class="f-rv" href="{PE}" target="_blank" rel="noopener"><b>4,60</b>{stars(4.6)}<span>ProvenExpert<br><small>11 Bewertungen · Stand {STAND}</small></span></a>
@@ -131,12 +127,10 @@ def index():
 <canvas aria-hidden="true"></canvas>
 <svg class="squeegee" viewBox="0 0 200 60" aria-hidden="true"><rect x="4" y="34" width="192" height="12" rx="3" fill="#1f252b"/><rect x="2" y="24" width="196" height="14" rx="4" fill="#5b93b8"/><rect x="88" y="0" width="24" height="28" rx="6" fill="#2f6489"/></svg>
 <span class="hint">Selbst wischen ↔</span>
-<div class="copy"><div class="wrap"><p class="k" data-only="gewerblich">Gebäudereinigung für Firmen · Ratingen</p><p class="k" data-only="privat" hidden>Für Hausverwaltungen und Eigentümer · Ratingen</p>
+<div class="copy"><div class="wrap"><p class="k">Gebäudereinigung · Hausmeisterservice · Ratingen</p>
 <h1>Sauber sieht man.</h1>
-<p class="lead" data-only="gewerblich">Büros, Praxen, Glasfassaden und Firmengebäude. Gereinigt, wenn alle weg sind, seit 2018 aus Ratingen.</p>
-<p class="lead" data-only="privat" hidden>Treppenhäuser, Wohnanlagen und Außenanlagen. Feste Tage, festes Team, seit 2018 aus Ratingen.</p>
-<div class="row"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="#leistungen">Alle 10 Leistungen</a></div>
-<div class="row hero-seg"><div class="seg" role="group" aria-label="Kundenart"><button data-mode="gewerblich" aria-pressed="true">Gewerblich</button><button data-mode="privat" aria-pressed="false">Privat</button></div></div></div></div>
+<p class="lead">Büros, Praxen, Treppenhäuser, Glas und alles rund ums Gebäude. Für Gewerbe und Privat, seit 2018 aus Ratingen.</p>
+<div class="row"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="#leistungen">Alle 10 Leistungen</a></div></div></div>
 </div></section>
 '''
     # 1 GLAS – Film
@@ -174,15 +168,12 @@ def index():
 </div></section>
 '''
     # 6 HAUSMEISTER & SICHERHEIT
-    lg = ''.join(f'<li>{t}</li>' for t in ['Kontrollgänge im Objekt', 'Leuchtmittel und Kleinreparaturen', 'Haustechnik-Checks', 'Schließdienst morgens und abends', 'Objektschutz nach § 34a GewO', 'Handwerker koordinieren'])
-    lp = ''.join(f'<li>{t}</li>' for t in ['Mülltonnen raus und rein', 'Treppenhaus und Keller kontrollieren', 'Zählerstände ablesen', 'Kleinreparaturen', 'Spielplatz- und Außenkontrolle', 'Ansprechpartner für Mieter'])
+    lt = ''.join(f'<li>{t}</li>' for t in ['Kontrollgänge im Objekt', 'Mülltonnen raus und rein', 'Leuchtmittel und Kleinreparaturen', 'Treppenhaus und Keller kontrollieren', 'Schließdienst morgens und abends', 'Objektschutz nach § 34a GewO'])
     o += f'''<section class="pane" id="haus" style="height:240svh"><div class="stage">
 <div class="media">{img('k7', 'Hausmeister wechselt eine Deckenleuchte, draußen kontrolliert der Sicherheitsdienst')}</div>
 <span class="chap-no">06 / 07</span><div class="cap"><p class="k">Hausmeister & Sicherheit</p><h2>Einer, der sich <span class="blue">kümmert.</span></h2>
-<p data-only="gewerblich">Für Firmengebäude und Gewerbeparks: Technik, Zutritt und Sicherheit in einer Hand.</p>
-<p data-only="privat" hidden>Für Wohnanlagen und Hausverwaltungen: alles, was ein Mehrfamilienhaus jede Woche braucht.</p>
-<ul class="tasks" data-only="gewerblich">{lg}</ul><ul class="tasks" data-only="privat" hidden>{lp}</ul>
-<div class="seg" role="group" aria-label="Kundenart" style="margin-top:12px"><button data-mode="gewerblich" aria-pressed="true">Gewerblich</button><button data-mode="privat" aria-pressed="false">Privat</button></div><br>
+<p>Für Wohnanlagen, Hausverwaltungen und Firmengebäude: Technik, Ordnung und Sicherheit in einer Hand.</p>
+<ul class="tasks">{lt}</ul><p class="both">{BOTH}</p>
 <a class="more" href="hausmeister.html">Hausmeisterservice →</a> <a class="more" href="sicherheit.html">Sicherheitsdienst →</a></div>
 </div></section>
 '''
@@ -200,10 +191,10 @@ def index():
 '''
     o += '</main>\n'
     # LEISTUNGEN
-    tiles = ''.join(f'<a class="tile" href="{s}.html"{oattr(s)}><span class="n">{i+1:02d}</span><span class="go">→</span><h3>{t}</h3><p>{d}</p></a>' for i, (s, t, d, _) in enumerate(SERV))
+    tiles = ''.join(f'<a class="tile" href="{s}.html"><span class="n">{i+1:02d}</span><span class="go">→</span><h3>{t}</h3><p>{d}</p><span class="both">{BOTH}</span></a>' for i, (s, t, d, _) in enumerate(SERV))
     o += f'''<section class="sec" id="leistungen"><div class="wrap">
 <p class="k rv">Alles aus einer Hand</p><h2 class="h2 rv">Zehn Leistungen. <span class="blue">Eine Scheibe nach der anderen.</span></h2>
-<p class="lead rv" style="margin-top:14px"><span data-only="gewerblich">Für Firmen vorne: Büro, Praxis, Glas und Sicherheit.</span><span data-only="privat" hidden>Für Wohnanlagen vorne: Treppenhaus, Hausmeister, Winterdienst und Garten.</span> Fahren Sie mit der Maus über die Scheiben. Jede Leistung hat eine eigene Seite mit Ablauf, Zahlen und Antworten.</p>
+<p class="lead rv" style="margin-top:14px">Alle Leistungen bieten wir für Gewerbe und Privat an. Fahren Sie mit der Maus über die Scheiben. Jede Leistung hat eine eigene Seite mit Ablauf, Zahlen und Antworten.</p>
 <div class="grid10">{tiles}</div>
 <div class="row rv" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-or" href="#angebot">Angebot in 60 Sekunden</a><a class="btn btn-gl" href="https://service-point-ratingen.de/" target="_blank" rel="noopener" style="display:none">alt</a></div>
 <div class="sp-counts rv" style="display:flex;gap:40px;flex-wrap:wrap;margin-top:50px">
@@ -222,21 +213,21 @@ def index():
 </div></div></section>
 '''
     # ANGEBOT
-    arts = [('buero', 'Büro', 'g'), ('praxis', 'Praxis', 'g'), ('treppe', 'Treppenhaus', ''), ('glas', 'Glas', '')]
-    ch = ''.join(f'<label{" data-only=\"gewerblich\"" if w else ""}><input type="radio" name="art" value="{v}" data-l="{l}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l, w) in enumerate(arts))
+    arts = [('buero', 'Büro'), ('praxis', 'Praxis'), ('treppe', 'Treppenhaus'), ('glas', 'Glas')]
+    ch = ''.join(f'<label><input type="radio" name="art" value="{v}" data-l="{l}"{" checked" if i == 0 else ""}><span>{l}</span></label>' for i, (v, l) in enumerate(arts))
     o += f'''<section class="sec" id="angebot"><div class="wrap">
 <p class="k rv">Angebot in 60 Sekunden</p><h2 class="h2 rv">Fläche rein. <span class="blue">Stunden raus.</span></h2>
-<p class="lead rv" style="margin-top:14px"><span data-only="gewerblich">Kein Telefon-Pingpong: Sie sehen sofort, mit wie vielen Stunden wir rechnen. Danach kommen wir zur Begehung, meist innerhalb von 48 Stunden.</span><span data-only="privat" hidden>Für Hausverwaltungen und Eigentümer: Sie sehen sofort die Stunden pro Monat. Treppenhausreinigung ist als Betriebskosten auf die Mieter umlagefähig.</span></p>
+<p class="lead rv" style="margin-top:14px">Kein Telefon-Pingpong: Sie sehen sofort, mit wie vielen Stunden wir rechnen. Danach kommen wir zur Begehung, meist innerhalb von 48 Stunden.</p>
 <div class="calc"><form class="card" id="calc" onsubmit="return false">
 <span class="fl-lab">Was soll gereinigt werden?</span><div class="chips">{ch}</div>
 <label class="fl-lab" for="m2">Fläche: <span class="val" id="m2v">400</span> m²</label><input type="range" id="m2" name="m2" min="50" max="5000" step="50" value="400">
 <label class="fl-lab" for="x">Wie oft pro Woche: <span class="val" id="xv">5</span>×</label><input type="range" id="x" name="x" min="1" max="6" step="1" value="5">
-<label class="fl-lab" for="fe" data-only="gewerblich">Betriebsferien / Pausen: <span class="val" id="fev">3</span> Wochen im Jahr</label><input type="range" id="fe" name="fe" min="0" max="8" step="1" value="3" data-only="gewerblich">
+<label class="fl-lab" for="fe">Betriebsferien / Pausen: <span class="val" id="fev">3</span> Wochen im Jahr</label><input type="range" id="fe" name="fe" min="0" max="8" step="1" value="3">
 <input type="hidden" id="sum">
 </form>
 <div class="card out"><p class="k">Ihr Richtwert</p><div><span class="big" id="h">0</span><p class="unit" id="einheit">Reinigungsstunden pro Monat</p></div>
-<div class="rows"><div><span>Grundlage</span><b id="rw"></b></div><div><span>Einsätze</span><b id="n"></b></div><div data-only="gewerblich"><span>Nachweis</span><b>digitales Protokoll je Einsatz</b></div><div data-only="privat" hidden><span>Abrechnung</span><b>umlagefähig, § 2 Nr. 9 BetrKV</b></div></div>
-<div class="form"><input id="nm" placeholder="Name" autocomplete="name"><input id="tel" type="tel" placeholder="Telefon" autocomplete="tel"><textarea id="msg" placeholder="Adresse des Objekts, Wunschtermin für die Begehung" data-ph-g="Adresse des Objekts, Wunschtermin für die Begehung" data-ph-p="Adresse der Wohnanlage, Anzahl Wohneinheiten, Wunschtermin"></textarea>
+<div class="rows"><div><span>Grundlage</span><b id="rw"></b></div><div><span>Einsätze</span><b id="n"></b></div><div><span>Nachweis</span><b>digitales Protokoll je Einsatz</b></div></div>
+<div class="form"><input id="nm" placeholder="Name" autocomplete="name"><input id="tel" type="tel" placeholder="Telefon" autocomplete="tel"><textarea id="msg" placeholder="Adresse des Objekts, Wunschtermin für die Begehung"></textarea>
 <button class="btn btn-or" id="send" style="justify-content:center">Begehung anfragen</button><p class="note">Öffnet Ihr E-Mail-Programm mit allen Angaben. Richtwert, kein verbindliches Angebot. Oder direkt: <a href="tel:{TEL}">02102 1485962</a></p></div></div>
 </div></div></section>
 '''
@@ -318,7 +309,7 @@ def sub(slug):
     pre = f'<link rel="preload" as="image" imagesrcset="assets/img/{d["imgs"][0][0]}-m.webp 1400w, assets/img/{d["imgs"][0][0]}.webp 2560w" imagesizes="100vw">\n'
     o = head(f'{d["t"]} in Ratingen · Service Point', f'{d["t"]} von Service Point Dienstleistungen GmbH, Ratingen. {d["lead"]}', pre)
     o += '<body class="subp">\n' + nav(False) + '<main>\n'
-    o += f'<section class="sub-hero">{img(d["imgs"][0][0], d["imgs"][0][1], eager=True)}<div class="cap"><p class="k"><a href="index.html#{anchor}" style="text-decoration:none">← zurück zur Geschichte</a> · {d["t"]}</p><h1>{d["h"]}</h1><p>{d["lead"]}</p><a class="more" href="index.html#angebot">Angebot in 60 Sekunden →</a></div></section>\n'
+    o += f'<section class="sub-hero">{img(d["imgs"][0][0], d["imgs"][0][1], eager=True)}<div class="cap"><p class="k"><a href="index.html#{anchor}" style="text-decoration:none">← zurück zur Geschichte</a> · {d["t"]}</p><p class="both">{BOTH}</p><h1>{d["h"]}</h1><p>{d["lead"]}</p><a class="more" href="index.html#angebot">Angebot in 60 Sekunden →</a></div></section>\n'
     steps = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in d['steps'])
     o += f'<section class="sec"><div class="wrap prose"><div><p class="k rv">So läuft es</p><h2 class="rv">In vier Schritten.</h2><p class="rv">{d["text"]}</p></div><ol class="steps-l rv">{steps}</ol></div></section>\n'
     kp = ''.join(f'<div class="rv"><b>{a}</b><span>{b}</span>' + (f'<small>{c}</small>' if c else '') + '</div>' for a, b, c in d['kpis'])
@@ -345,7 +336,7 @@ IMPRESSUM = f'''<p>Angaben gemäß § 5 DDG</p>
 <h2>Verbraucherstreitbeilegung</h2><p>Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
 <h2>Team</h2><p>Tayyar Celik (Geschäftsführer), Cennet Cabuk (Kaufmännische Leitung), Ismail Cabuk (Hausmeister), Ilker Sahin (Objektleitung).</p>'''
 DATENSCHUTZ = '''<p>Diese Seite ist ein Entwurf. Die vollständige Datenschutzerklärung der Service Point Dienstleistungen GmbH steht unter <a href="https://service-point-ratingen.de/datenschutz/" target="_blank" rel="noopener">service-point-ratingen.de/datenschutz</a>.</p>
-<h2>Was diese Seite speichert</h2><p>Keine Cookies, kein Tracking, keine eingebundenen Schriften oder Dienste von Dritten. Eingaben im Rechner und im Bewerbungsformular bleiben auf Ihrem Gerät, bis Sie sie selbst per E-Mail-Programm absenden. Gespeichert wird lokal nur Ihre Wahl „Gewerblich“ oder „Privat“.</p>
+<h2>Was diese Seite speichert</h2><p>Keine Cookies, kein Tracking, keine eingebundenen Schriften oder Dienste von Dritten. Eingaben im Rechner und im Bewerbungsformular bleiben auf Ihrem Gerät, bis Sie sie selbst per E-Mail-Programm absenden.</p>
 <h2>Externe Links</h2><p>Links zu Google, ProvenExpert und Instagram öffnen die Seiten dieser Anbieter. Erst dann gelten deren Datenschutzbestimmungen.</p>
 <h2>Verantwortlich</h2><p>Service Point Dienstleistungen GmbH, Preußenstr. 27, 40883 Ratingen, info@service-point-ratingen.de</p>'''
 
