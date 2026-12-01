@@ -1,6 +1,6 @@
 {
  "stand": "30.11.2026",
- "status": "Live auf GitHub Pages. Film 1 (Glas) in 4K, Film 2–4 noch 720p – werden gerade lokal auf 4K hochgerechnet und automatisch ersetzt. Alle Bilder 0 Credits. Handy 4 Größen geprüft, keine Bild-Dubletten.",
+ "status": "Live auf GitHub Pages. Alle 4 Filme in 4K (aus 720p hochgerechnet). Umschalter Gewerblich/Privat stellt die ganze Seite um (Hero, Reihenfolge der Leistungen, Rechner, Menü, Footer); Link mit ?modus=privat öffnet direkt die Privat-Ansicht. Alle Bilder 0 Credits. Handy 4 Größen geprüft, keine Bild-Dubletten.",
  "links": [
   [
    "Seite öffnen",
@@ -46,7 +46,7 @@
     0.45
    ],
    "st": "ok",
-   "txt": "Wie Panel 3, Film spult (noch 720p, 4K läuft)."
+   "txt": "Wie Panel 3, Film spult (4K)."
   },
   {
    "name": "Praxis Vorher/Nachher mit Abzieher-Griff",
@@ -64,7 +64,7 @@
     0.45
    ],
    "st": "ok",
-   "txt": "Wie Panel 5, Kamera fährt durch die Tür (Film, 4K läuft)."
+   "txt": "Wie Panel 5, Kamera fährt durch die Tür (Film, 4K)."
   },
   {
    "name": "Winter | Sommer im selben Innenhof",
@@ -82,7 +82,7 @@
     0.5
    ],
    "st": "ok",
-   "txt": "Wie Panel 7, dazu Umschalter Gewerblich/Privat mit eigenen Tätigkeiten."
+   "txt": "Wie Panel 7, dazu Umschalter Gewerblich/Privat mit eigenen Tätigkeiten (gilt für die ganze Seite)."
   },
   {
    "name": "Team im Glas + Karriere",
