@@ -334,7 +334,7 @@ IMPRESSUM = f'''<p>Angaben gemäß § 5 DDG</p>
 <h2>Steuern</h2><p>USt-ID: DE365498977<br>Steuernummer: 147/5867/1096</p>
 <h2>Verbraucherstreitbeilegung</h2><p>Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit.</p>
 <h2>Team</h2><p>Tayyar Celik (Geschäftsführer), Cennet Cabuk (Kaufmännische Leitung), Ismail Cabuk (Hausmeister), Ilker Sahin (Objektleitung).</p>'''
-DATENSCHUTZ = '''<p>Diese Seite ist ein Entwurf. Die vollständige Datenschutzerklärung der Service Point Dienstleistungen GmbH steht unter <a href="https://service-point-ratingen.de/datenschutz/" target="_blank" rel="noopener">service-point-ratingen.de/datenschutz</a>.</p>
+DATENSCHUTZ = '''<p>Die vollständige Datenschutzerklärung der Service Point Dienstleistungen GmbH steht unter <a href="https://service-point-ratingen.de/datenschutz/" target="_blank" rel="noopener">service-point-ratingen.de/datenschutz</a>.</p>
 <h2>Was diese Seite speichert</h2><p>Keine Cookies, kein Tracking, keine eingebundenen Schriften oder Dienste von Dritten. Eingaben im Rechner und im Bewerbungsformular bleiben auf Ihrem Gerät, bis Sie sie selbst per E-Mail-Programm absenden.</p>
 <h2>Externe Links</h2><p>Links zu Google, ProvenExpert und Instagram öffnen die Seiten dieser Anbieter. Erst dann gelten deren Datenschutzbestimmungen.</p>
 <h2>Verantwortlich</h2><p>Service Point Dienstleistungen GmbH, Preußenstr. 27, 40883 Ratingen, info@service-point-ratingen.de</p>'''
