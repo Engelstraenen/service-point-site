@@ -82,7 +82,7 @@ def footer():
  <div><h4>Social</h4><a class="soc" href="{IG}" target="_blank" rel="noopener">{IG_SVG}<span>Instagram<br><small style="color:#9fb2c0">@servicepoint.ratingen</small></span></a>
   <h4 style="margin-top:22px">Zeiten</h4><p>Büro Mo–Fr ab 9 Uhr<br>Reinigung nach Vereinbarung, auch abends und früh</p></div>
 </div>
-<div class="legal"><span>© 2026 Service Point Dienstleistungen GmbH</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>Entwurf · Inhalte und Leistungsversprechen mit dem Kunden abstimmen</span></div>
+<div class="legal"><span>© 2026 Service Point Dienstleistungen GmbH</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
 </div></footer>
 <div class="toast" role="status" hidden></div>
 '''
@@ -242,7 +242,6 @@ def index():
 <a class="rv-card" href="{PE}" target="_blank" rel="noopener"><span class="score" data-count="4.6" data-dec="2">0</span><div><span class="src">ProvenExpert</span><br>{stars(4.6)}<p>11 Bewertungen · „Sehr gut“ · Stand {STAND} →</p></div></a>
 </div>
 <div class="ticker" aria-hidden="true"><div>{tick}{tick}</div></div>
-<div class="ex">{exh}</div>
 </div></section>
 '''
     o += footer() + bewerben_modal() + scripts()
