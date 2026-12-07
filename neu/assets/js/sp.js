@@ -98,13 +98,15 @@ panes.forEach((p, i) => {
 });
 // Filme: Blob laden, per Scroll spulen
 const vids = $$('video[data-scrub]');
-const pickSrc = v => mobile() ? v.dataset.m : v.dataset.d;
+/* Handy hochkant: eigene 9:16-Datei, Handy quer + Desktop: Desktop-Datei (V2.99) */
+const pickSrc = v => matchMedia('(max-width: 767px) and (orientation: portrait)').matches ? v.dataset.m : v.dataset.d;
+let vq = Promise.resolve(); // immer nur 1 Film gleichzeitig laden
 const loaded = new Set();
 const loadVid = v => {
   if (loaded.has(v)) return; loaded.add(v);
-  fetch(pickSrc(v)).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); v.pause(); v._ok = true; }).catch(() => { v.src = pickSrc(v); v._ok = true; });
+  vq = vq.then(() => fetch(pickSrc(v)).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); v.pause(); v._ok = true; }).catch(() => { v.src = pickSrc(v); v._ok = true; }));
 };
-const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadVid(e.target); }), { rootMargin: '150% 0px' });
+const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadVid(e.target); }), { rootMargin: '100% 0px' });
 vids.forEach(v => vio.observe(v));
 
 let ticking = false;

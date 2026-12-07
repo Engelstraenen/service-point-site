@@ -299,3 +299,13 @@ dialog.mod::backdrop{background:rgba(42,49,56,.45);backdrop-filter:blur(6px)}
 .sub-hero .cap .both{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px;margin:8px 0 6px}
 @media (max-width:760px){.toast{top:calc(78px + env(safe-area-inset-top,0px));bottom:auto}}
 .tile{padding-top:52px}.tile h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}@media (max-width:700px){.tile{padding-top:46px}}
+
+/* Handy-Nachbesserung 07.12.2026 (V2.96) */
+.foot h4{font-size:14px}
+.fact .more{display:inline-block;padding:11px 0;margin:-11px 0;min-height:44px}
+@media (max-height:520px) and (orientation:landscape){
+  .team-stage{padding-top:88px}
+  .tm figcaption{left:6px;right:6px;bottom:6px;padding:6px 8px}
+  .tm span{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+}
+.faq details:not([open])>:not(summary){display:none}
